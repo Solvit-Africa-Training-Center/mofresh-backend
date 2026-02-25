@@ -7,12 +7,12 @@
   "license": "MIT",
   "scripts": {
     "prebuild": "rimraf dist",
-    "build": "nest build",
+    "build": "node init && nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
+    "start": "node init && nest start",
+    "start:dev": "node init && nest start --watch",
+    "start:debug": "node init && nest start --debug --watch",
+    "start:prod": "node init && node dist/main",
     "lint": "eslint \"{src,test}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -28,7 +28,7 @@
     "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
     "docker:prod": "docker-compose up -d",
     "docker:down": "docker-compose down",
-    "start:railway": "echo 'Checking DATABASE_URL...' && ( [ -z \"$DATABASE_URL\" ] && echo '❌ DATABASE_URL is EMPTY!' || echo '✅ DATABASE_URL is set' ) && npx prisma generate && npx prisma migrate deploy && npx prisma db seed && (node dist/main.js || node dist/src/main.js || (ls -R dist && exit 1))",
+    "start:railway": "node init && echo 'Checking DATABASE_URL...' && ( [ -z \"$DATABASE_URL\" ] && echo '\u274c DATABASE_URL is EMPTY!' || echo '\u2705 DATABASE_URL is set' ) && npx prisma generate && npx prisma migrate deploy && npx prisma db seed && (node dist/main.js || node dist/src/main.js || (ls -R dist && exit 1))",
     "postinstall": "prisma generate"
   },
   "dependencies": {
